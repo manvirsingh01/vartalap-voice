@@ -1,0 +1,12 @@
+.venv/
+*.egg-info/
+__pycache__/
+checkpoints/
+weights/*/model.safetensors*
+weights/*/audiovae.pth
+runs/
+data/
+voices/
+*.wav
+.tools/
+.DS_Store

@@ -1,0 +1,39 @@
+[project]
+name = "vartalap"
+version = "0.1.0"
+description = "Vartalap: a voice-cloning TTS engine (VoxCPM-compatible architecture) you can fine-tune on your own data"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch>=2.3",
+    "numpy",
+    "safetensors",
+    "soundfile",
+    "soxr",
+    "transformers>=4.40",
+    "sentencepiece",
+    "pyyaml",
+    "huggingface_hub",
+]
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn", "python-multipart"]
+train = ["bitsandbytes; platform_system == 'Linux'"]
+dev = ["pytest", "httpx", "fastapi", "python-multipart", "voxcpm==2.0.3"]
+
+[project.scripts]
+vartalap = "vartalap.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["vartalap*"]
+
+[tool.setuptools.package-data]
+"vartalap.train" = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: needs downloaded weights and/or the upstream voxcpm package"]

@@ -1,0 +1,19 @@
+# VoxCPM2 (2.3B, Hindi + English + 28 more languages) LoRA fine-tune on a Colab T4 (16 GB, fp16).
+base_model: checkpoints/voxcpm2
+data: data/prepared/latents
+out_dir: /content/drive/MyDrive/vartalap/runs/v2_lora   # on Drive so a disconnect loses nothing
+mode: lora
+lora: {r: 16, alpha: 32, dropout: 0.0, lm: true, dit: true, encoder: false, proj: true}
+precision: fp16
+lr: 1.0e-4
+warmup_steps: 100
+max_steps: 3000
+max_tokens: 1000       # padded positions per micro-batch; lower to 600 if you hit CUDA OOM
+grad_accum: 4
+ref_prob: 0.5
+max_patches: 75        # <= 12 s target clips
+gradient_checkpointing: true
+optimizer: auto        # 8-bit AdamW when bitsandbytes is installed
+save_every: 250
+eval_every: 250
+num_workers: 2
